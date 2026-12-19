@@ -1,7 +1,6 @@
-// الصق هنا إعدادات Firebase الخاصة بك بدل الكلمات التي تبدأ بـ PASTE
 export const firebaseConfig = {
-  apiKey: "PASTE_API_KEY",
-  authDomain: "PASTE_PROJECT_ID.firebaseapp.com",
-  projectId: "PASTE_PROJECT_ID",
-  appId: "PASTE_APP_ID"
+  apiKey: "AIzaSyD9n0207CKZYZfyXxbieNQrfHOVAiYxhnQ",
+  authDomain: "expenses-52a98.firebaseapp.com",
+  projectId: "expenses-52a98",
+  appId: "1:851027256293:web:d160a756d39ccc8be3450c"
 };
