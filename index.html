@@ -299,7 +299,7 @@ function render(){
   var svT=0,svH=Object.keys(S.cycles).filter(function(k){return k<todayKey}).sort().reverse().map(function(k){var cc=S.cycles[k],t=tot(cc);if(!cc.budget&&!t.d&&!t.p&&!t.g)return '';svT+=t.real;var s0=pd(k),e0=new Date(s0.getFullYear(),s0.getMonth()+1,22);return '<div class="item"><div class="t"><span>'+s0.getDate()+' '+MN[s0.getMonth()]+' — '+e0.getDate()+' '+MN[e0.getMonth()]+'</span><span'+(t.real<0?' class="neg"':'')+'>'+f(t.real)+' ر.ع</span></div></div>'}).join('');
   var lb=S.lastBackup,nb=!lb||(new Date()-pd(lb))/864e5>30;
   var CL=window.cloud,cloudH='';
-  if(CL&&CL.enabled)cloudH='<div class="card"><h2>☁️ الحفظ في حساب Google</h2>'+(CL.user?'<div class="sub r">'+esc(CL.user.email||'')+'</div><div class="sub r" id="cst" style="margin:4px 0 10px">'+esc(CL.status||'')+'</div><div class="form"><button class="b2" onclick="cloud.push()">مزامنة الآن</button><button class="b3" onclick="cloud.signOut()">تسجيل الخروج</button></div>':'<div class="sub r" style="margin-bottom:10px">سجّل الدخول ليُحفظ كل شيء تلقائيًا في حسابك ويعود على أي هاتف.</div><button class="b1 full" onclick="cloud.signIn()">تسجيل الدخول بحساب Google</button>')+'</div>';
+  if(CL&&CL.enabled)cloudH='<div class="card"><h2>☁️ الحفظ في حساب Google</h2>'+(CL.user?'<div class="sub r">'+esc(CL.user.email||'')+'</div><div class="sub r" id="cst" style="margin:4px 0 10px">'+esc(CL.status||'')+'</div><div class="form"><button class="b2" onclick="cloud.push()">مزامنة الآن</button><button class="b3" onclick="cloud.signOut()">تسجيل الخروج</button></div>':'<div class="sub r" style="margin-bottom:10px">سجّل الدخول ليُحفظ كل شيء تلقائيًا في حسابك ويعود على أي هاتف.</div><button class="b1 full" onclick="cloud.signIn()">تسجيل الدخول بحساب Google</button><div class="sub r neg" id="cst" style="margin-top:8px;direction:ltr;text-align:left">'+esc(CL.status||'')+'</div>')+'</div>';
   $('app').innerHTML=cloudH+
   '<div class="card"><h2>🏠 جمعية البيت</h2><select onchange="selCycle(this.value)" style="margin-bottom:10px">'+opts+'</select><div class="form"><input id="jb" type="number" inputmode="decimal" step="any" value="'+jc.base+'" placeholder="المبلغ الأساسي"><button class="b1" onclick="saveJamBase()">حفظ المبلغ</button></div>'+
   '<div class="stats c2"><div class="st"><small>الأساسي</small><b>'+f(jc.base)+'</b></div><div class="st"><small>متبقي من الشهر السابق</small><b class="'+(J.carry<0?'neg':'')+'">'+f(J.carry)+'</b></div><div class="st"><small>المصروف</small><b>'+f(J.net)+'</b></div><div class="st"><small>المتبقي</small><b class="'+(J.rem<0?'neg':'')+'">'+f(J.rem)+'</b></div></div>'+
@@ -350,7 +350,7 @@ if(ok){try{
   const st=t=>{cloud.status=t;ui(false)};
   async function doPush(){if(!ref)return;try{window.S._uid=cloud.user.uid;await setDoc(ref,{d:JSON.stringify(window.S),t:window.S._t||Date.now()});st('✓ محفوظ في حسابك')}catch(e){st('⚠ تعذر الحفظ في الحساب، سيُعاد عند توفر الإنترنت')}}
   cloud.push=()=>{if(!ref)return;clearTimeout(timer);st('جارٍ الحفظ…');timer=setTimeout(doPush,1000)};
-  cloud.signIn=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(()=>st('تعذر تسجيل الدخول'));
+  cloud.signIn=()=>{st('opening sign-in window...');return signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>st('Sign-in failed: '+((e&&e.code)||e)))};
   cloud.signOut=()=>signOut(auth);
   window.addEventListener('online',()=>cloud.push());
   onAuthStateChanged(auth,async u=>{
